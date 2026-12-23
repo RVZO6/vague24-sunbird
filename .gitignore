@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+plugin/square.dylib
+plugin/vague24-squares.js
+font/out/
+font/JetBrainsMono*.ttf

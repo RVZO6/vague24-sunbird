@@ -1,0 +1,1022 @@
+/**
+ * @name Vague24
+ * @description Vague palette on system24's terminal layout, for native Discord.
+ * @author Based on system24 by refact0r and Vague by vague-theme
+ * @version 3.0.0
+ * @source https://github.com/refact0r/system24
+ */
+
+:root {
+  /* Vague palette */
+  --vague-black: #141415;
+  --vague-shadow: #1c1c24;
+  --vague-graphite: #252530;
+  --vague-onyx: #333738;
+  --vague-muted: #606079;
+  --vague-gray: #878787;
+  --vague-white: #cdcdcd;
+  --vague-yellow: #f3be7c;
+  --vague-amber: #e8b589;
+  --vague-gold: #e0a363;
+  --vague-peach: #c48282;
+  --vague-red: #d8647e;
+  --vague-storm: #405065;
+  --vague-lilac: #c3c3d5;
+  --vague-cyan: #aeaed1;
+  --vague-magenta: #bb9dbd;
+  --vague-aqua: #b4d4cf;
+  --vague-lavender: #90a0b5;
+  --vague-teal: #9bb4bc;
+  --vague-blue: #6e94b2;
+  --vague-iris: #7e98e8;
+  --vague-green: #7fa563;
+
+  /* system24 frame */
+  --v24-bg: #141415;                      /* every panel, and the gaps between them */
+  --v24-line: #26262e;                    /* solid frames, as system24 draws them */
+  --v24-line-hover: #4a4a5e;
+  --v24-label: #55556c;                   /* quieter than any text */
+  --v24-select: #222228;                  /* selected rows, fields and buttons */
+
+  --radius-scale: 0;                      /* --unrounding: on */
+
+  /* Discord's colour tokens, each resolved from the web theme as it renders. */
+  --ansi-black: #000000;
+  --ansi-blue: #1a7ce6;
+  --ansi-bright-black: #70717a;
+  --ansi-bright-blue: #5865f2;
+  --ansi-bright-cyan: #2fa9b3;
+  --ansi-bright-green: #21bb63;
+  --ansi-bright-magenta: #ff4cd2;
+  --ansi-bright-red: #f47470;
+  --ansi-bright-white: #ffffff;
+  --ansi-bright-yellow: #e79418;
+  --ansi-cyan: #008995;
+  --ansi-green: #1b8d4d;
+  --ansi-magenta: #d53fae;
+  --ansi-red: #de464a;
+  --ansi-white: #b6b7bc;
+  --ansi-yellow: #b36c00;
+  --app-frame-background: #1c1c24; /* shadow */
+  --app-frame-border: #141415;
+  --app-message-embed-secondary-text: #c3c3d5; /* lilac */
+  --background-accent: #252530; /* graphite */
+  --background-base-low: #141415; /* black */
+  --background-base-lower: #141415; /* black */
+  --background-base-lowest: #141415; /* black */
+  --background-brand: #6e94b2; /* blue */
+  --background-code: #1c1c24; /* shadow */
+  --background-code-addition: rgba(127, 165, 99, 0.2);
+  --background-code-deletion: rgba(216, 100, 126, 0.2);
+  --background-feedback-critical: rgba(216, 100, 126, 0.2);
+  --background-feedback-info: rgba(110, 148, 178, 0.2);
+  --background-feedback-mod-critical: rgba(204, 51, 51, 0.078);
+  --background-feedback-mod-info: rgba(0, 115, 230, 0.078);
+  --background-feedback-mod-positive: rgba(0, 128, 64, 0.078);
+  --background-feedback-mod-warning: rgba(242, 166, 0, 0.078);
+  --background-feedback-notification: #d8647e; /* red */
+  --background-feedback-positive: rgba(127, 165, 99, 0.2);
+  --background-feedback-warning: rgba(232, 181, 137, 0.2);
+  --background-mod-muted: rgba(96, 96, 121, 0.16);
+  --background-mod-normal: #222228;
+  --background-mod-strong: #222228;
+  --background-mod-subtle: rgba(96, 96, 121, 0.16);
+  --background-scrim: rgba(0, 0, 0, 0.7);
+  --background-scrim-lightbox: rgba(0, 0, 0, 0.9);
+  --background-secondary-alt: #1c1c24; /* shadow */
+  --background-surface-high: #1c1c24; /* shadow */
+  --background-surface-higher: #1c1c24; /* shadow */
+  --background-surface-highest: #1c1c24; /* shadow */
+  --background-tile-gradient-pink-end: rgba(103, 0, 103, 0.302);
+  --background-tile-gradient-pink-start: rgba(179, 36, 156, 0.302);
+  --background-voice-muted: rgba(210, 45, 57, 0.12);
+  --badge-common-background: rgba(151, 151, 159, 0.24);
+  --badge-common-border: #81828a;
+  --badge-common-text: #c9cace;
+  --badge-critical-background: #d22d39;
+  --badge-critical-border: rgba(255, 255, 255, 0.08);
+  --badge-critical-text: #ffffff;
+  --badge-epic-background: rgba(160, 86, 242, 0.24);
+  --badge-epic-border-gradient-end: #a056f2;
+  --badge-epic-border-gradient-start: #ff4cd2;
+  --badge-epic-text: #ca9ef9;
+  --badge-expressive-background: #ffffff;
+  --badge-expressive-border: #ffffff;
+  --badge-expressive-text: #2f3035;
+  --badge-inverted-background: #ffffff;
+  --badge-inverted-border: #ffffff;
+  --badge-inverted-text: #000000;
+  --badge-mythic-background: rgba(254, 110, 13, 0.24);
+  --badge-mythic-border-gradient-end: #fe6e0d;
+  --badge-mythic-border-gradient-start: #ffe047;
+  --badge-mythic-text: #fe9242;
+  --badge-notification-background: #d8647e; /* red */
+  --badge-notification-border: rgba(255, 255, 255, 0.08);
+  --badge-notification-text: #ffffff;
+  --badge-premium-background-gradient-end: #ab5d8a;
+  --badge-premium-background-gradient-mid: #b845c1;
+  --badge-premium-background-gradient-start: #8547c6;
+  --badge-premium-text: #ffffff;
+  --badge-primary-background: #5865f2;
+  --badge-primary-border: #5865f2;
+  --badge-primary-text: #ffffff;
+  --badge-rare-background: rgba(88, 101, 242, 0.24);
+  --badge-rare-border-gradient-end: #2d35ad;
+  --badge-rare-border-gradient-start: #5865f2;
+  --badge-rare-text: #a0a9fa;
+  --badge-secondary-background: rgba(151, 151, 159, 0.16);
+  --badge-secondary-border: rgba(151, 151, 159, 0.16);
+  --badge-secondary-text: #fbfbfb;
+  --badge-success-background: #008545;
+  --badge-success-border: rgba(255, 255, 255, 0.08);
+  --badge-success-text: #ffffff;
+  --badge-warning-background: #faaa00;
+  --badge-warning-border: rgba(0, 0, 0, 0.08);
+  --badge-warning-text: #000000;
+  --bg-surface-raised: #1c1c24; /* shadow */
+  --black: #000000;
+  --border-feedback-critical: rgba(96, 96, 121, 0.34);
+  --border-feedback-info: #66a5f3;
+  --border-feedback-positive: #5eb479;
+  --border-feedback-warning: #ea9800;
+  --border-focus: rgba(96, 96, 121, 0.34);
+  --border-muted: rgba(96, 96, 121, 0.18);
+  --border-normal: rgba(96, 96, 121, 0.34);
+  --border-strong: rgba(96, 96, 121, 0.34);
+  --border-subtle: #26262e;
+  --border-voice-muted: rgba(210, 45, 57, 0.12);
+  --button-outline-primary-text: #cdcdcd;
+  --card-background-default: #1c1c24; /* shadow */
+  --card-border-default: rgba(148, 148, 156, 0.122);
+  --card-secondary-bg: #252530; /* graphite */
+  --channel-background-default: #1a1a1e;
+  --channel-icon: #878787; /* gray */
+  --channel-text-area-placeholder: #606079; /* muted */
+  --channels-default: #878787; /* gray */
+  --channeltextarea-background: rgba(96, 96, 121, 0.34);
+  --chart-brand: #5865f2;
+  --chart-categorical-1: #5865f2;
+  --chart-categorical-10: #9d5a00;
+  --chart-categorical-2: #fe9242;
+  --chart-categorical-3: #a056f2;
+  --chart-categorical-4: #47b3bc;
+  --chart-categorical-5: #62b77c;
+  --chart-categorical-6: #d53fae;
+  --chart-categorical-7: #febd45;
+  --chart-categorical-8: #dc4247;
+  --chart-categorical-9: #00468a;
+  --chart-mono-1: #b6c5ff;
+  --chart-mono-2: #899dfd;
+  --chart-mono-3: #5865f2;
+  --chart-mono-4: #3e4cad;
+  --chart-mono-5: #273478;
+  --chart-mono-6: #152250;
+  --chart-mono-7: #060f29;
+  --chart-mono-text-1: #1b1c1f;
+  --chart-mono-text-2: #000000;
+  --chart-mono-text-3: #ffffff;
+  --chart-mono-text-4: #ffffff;
+  --chart-mono-text-5: #f3f3f4;
+  --chart-mono-text-6: #d1d1d5;
+  --chart-mono-text-7: #bebec3;
+  --chart-negative: #d22d39;
+  --chart-neutral: #96979e;
+  --chart-positive: #62b77c;
+  --chat-background-default: #1c1c24; /* shadow */
+  --chat-text-muted: #606079; /* muted */
+  --checkbox-background-default: #252530; /* graphite */
+  --checkbox-background-hover: #333738; /* onyx */
+  --checkbox-background-selected-default: #6e94b2; /* blue */
+  --checkbox-background-selected-hover: #6e94b2; /* blue */
+  --checkbox-border-active: rgba(96, 96, 121, 0.34);
+  --checkbox-border-default: rgba(96, 96, 121, 0.34);
+  --checkbox-border-hover: rgba(96, 96, 121, 0.34);
+  --checkbox-border-selected-default: rgba(205, 205, 205, 0.1);
+  --checkbox-border-selected-hover: rgba(205, 205, 205, 0.1);
+  --checkbox-icon-active: #141415; /* black */
+  --collectibles-tab-gradient-center: #fe6e0d;
+  --collectibles-tab-gradient-green-center: #21bb63;
+  --collectibles-tab-gradient-green-inner: rgba(33, 187, 99, 0.4);
+  --collectibles-tab-gradient-green-outer: rgba(0, 102, 56, 0);
+  --collectibles-tab-gradient-inner: rgba(169, 35, 46, 0.5);
+  --collectibles-tab-gradient-orange-center: #f25e0c;
+  --collectibles-tab-gradient-orange-inner: rgba(189, 41, 52, 0.5);
+  --collectibles-tab-gradient-orange-outer: rgba(133, 22, 33, 0);
+  --collectibles-tab-gradient-outer: rgba(66, 0, 11, 0);
+  --content-inventory-media-seekbar-container: #333738; /* onyx */
+  --content-inventory-overlay-text-primary: #c3c3d5; /* lilac */
+  --content-inventory-overlay-text-secondary: #aeaed1; /* cyan */
+  --control-brand-foreground: #6e94b2; /* blue */
+  --control-brand-foreground-new: #6e94b2; /* blue */
+  --control-connected-background-active: #005f30;
+  --control-connected-background-default: #008545;
+  --control-connected-background-hover: #006c37;
+  --control-connected-border-active: rgba(255, 255, 255, 0.08);
+  --control-connected-border-default: rgba(255, 255, 255, 0.08);
+  --control-connected-border-hover: rgba(255, 255, 255, 0.08);
+  --control-connected-icon-active: #ffffff;
+  --control-connected-icon-default: #ffffff;
+  --control-connected-icon-hover: #ffffff;
+  --control-connected-text-active: #ffffff;
+  --control-connected-text-default: #ffffff;
+  --control-connected-text-hover: #ffffff;
+  --control-critical-primary-background-active: #bb9dbd; /* magenta */
+  --control-critical-primary-background-default: #d8647e; /* red */
+  --control-critical-primary-background-hover: #c48282; /* peach */
+  --control-critical-primary-border-active: rgba(205, 205, 205, 0.1);
+  --control-critical-primary-border-default: rgba(205, 205, 205, 0.1);
+  --control-critical-primary-border-hover: rgba(205, 205, 205, 0.1);
+  --control-critical-primary-icon-active: #141415; /* black */
+  --control-critical-primary-icon-default: #141415; /* black */
+  --control-critical-primary-icon-hover: #141415; /* black */
+  --control-critical-primary-text-active: #141415; /* black */
+  --control-critical-primary-text-default: #141415; /* black */
+  --control-critical-primary-text-hover: #141415; /* black */
+  --control-critical-secondary-background-active: #606079; /* muted */
+  --control-critical-secondary-background-default: #252530; /* graphite */
+  --control-critical-secondary-background-hover: #333738; /* onyx */
+  --control-critical-secondary-border-active: rgba(96, 96, 121, 0.18);
+  --control-critical-secondary-border-default: rgba(96, 96, 121, 0.18);
+  --control-critical-secondary-border-hover: rgba(96, 96, 121, 0.18);
+  --control-critical-secondary-icon-active: #d8647e; /* red */
+  --control-critical-secondary-icon-default: #d8647e; /* red */
+  --control-critical-secondary-icon-hover: #d8647e; /* red */
+  --control-critical-secondary-text-active: #d8647e; /* red */
+  --control-critical-secondary-text-default: #d8647e; /* red */
+  --control-critical-secondary-text-hover: #d8647e; /* red */
+  --control-expressive-background-active: #aeaed1; /* cyan */
+  --control-expressive-background-default: #cdcdcd;
+  --control-expressive-background-hover: #c3c3d5; /* lilac */
+  --control-expressive-border-active: rgba(205, 205, 205, 0.1);
+  --control-expressive-border-default: rgba(205, 205, 205, 0.1);
+  --control-expressive-border-hover: rgba(205, 205, 205, 0.1);
+  --control-expressive-icon-active: #141415; /* black */
+  --control-expressive-icon-default: #141415; /* black */
+  --control-expressive-icon-hover: #141415; /* black */
+  --control-expressive-text-active: #141415; /* black */
+  --control-expressive-text-default: #141415; /* black */
+  --control-expressive-text-hover: #141415; /* black */
+  --control-icon-only-background-active: rgba(96, 96, 121, 0.26);
+  --control-icon-only-background-hover: rgba(96, 96, 121, 0.16);
+  --control-icon-only-border-active: rgba(96, 96, 121, 0.18);
+  --control-icon-only-border-hover: rgba(96, 96, 121, 0.18);
+  --control-icon-only-icon-active: #aeaed1; /* cyan */
+  --control-icon-only-icon-default: #878787; /* gray */
+  --control-icon-only-icon-hover: #aeaed1; /* cyan */
+  --control-overlay-primary-background-active: #aeaed1; /* cyan */
+  --control-overlay-primary-background-default: #cdcdcd;
+  --control-overlay-primary-background-hover: #c3c3d5; /* lilac */
+  --control-overlay-primary-border-active: rgba(205, 205, 205, 0.1);
+  --control-overlay-primary-border-default: rgba(205, 205, 205, 0.1);
+  --control-overlay-primary-border-hover: rgba(205, 205, 205, 0.1);
+  --control-overlay-primary-icon-active: #141415; /* black */
+  --control-overlay-primary-icon-default: #141415; /* black */
+  --control-overlay-primary-icon-hover: #141415; /* black */
+  --control-overlay-primary-text-active: #141415; /* black */
+  --control-overlay-primary-text-default: #141415; /* black */
+  --control-overlay-primary-text-hover: #141415; /* black */
+  --control-overlay-secondary-background-active: rgba(0, 0, 0, 0.4);
+  --control-overlay-secondary-background-default: rgba(0, 0, 0, 0.5);
+  --control-overlay-secondary-background-hover: rgba(0, 0, 0, 0.6);
+  --control-overlay-secondary-border-active: rgba(96, 96, 121, 0.18);
+  --control-overlay-secondary-border-default: rgba(96, 96, 121, 0.18);
+  --control-overlay-secondary-border-hover: rgba(96, 96, 121, 0.18);
+  --control-overlay-secondary-icon-active: #aeaed1; /* cyan */
+  --control-overlay-secondary-icon-default: #aeaed1; /* cyan */
+  --control-overlay-secondary-icon-hover: #aeaed1; /* cyan */
+  --control-overlay-secondary-text-active: #aeaed1; /* cyan */
+  --control-overlay-secondary-text-default: #aeaed1; /* cyan */
+  --control-overlay-secondary-text-hover: #aeaed1; /* cyan */
+  --control-primary-background-active: #252530; /* graphite */
+  --control-primary-background-default: #6e94b2; /* blue */
+  --control-primary-background-hover: #405065; /* storm */
+  --control-primary-border-active: rgba(205, 205, 205, 0.1);
+  --control-primary-border-default: rgba(205, 205, 205, 0.1);
+  --control-primary-border-hover: rgba(205, 205, 205, 0.1);
+  --control-primary-icon-active: #141415; /* black */
+  --control-primary-icon-default: #141415; /* black */
+  --control-primary-icon-hover: #141415; /* black */
+  --control-primary-text-active: #141415; /* black */
+  --control-primary-text-default: #141415; /* black */
+  --control-primary-text-hover: #141415; /* black */
+  --control-secondary-background-active: #606079; /* muted */
+  --control-secondary-background-default: #1f1f25;
+  --control-secondary-background-hover: #333738; /* onyx */
+  --control-secondary-border-active: rgba(96, 96, 121, 0.18);
+  --control-secondary-border-default: #1f1f2500;
+  --control-secondary-border-hover: rgba(96, 96, 121, 0.18);
+  --control-secondary-icon-active: #aeaed1; /* cyan */
+  --control-secondary-icon-default: #aeaed1; /* cyan */
+  --control-secondary-icon-hover: #aeaed1; /* cyan */
+  --control-secondary-text-active: #aeaed1; /* cyan */
+  --control-secondary-text-default: #aeaed1; /* cyan */
+  --control-secondary-text-hover: #aeaed1; /* cyan */
+  --datepicker-range-background-default: rgba(87, 100, 242, 0.4);
+  --datepicker-range-background-hover: rgba(88, 102, 242, 0.6);
+  --expressive-gradient-blue-end: rgba(23, 26, 139, 0.302);
+  --expressive-gradient-blue-start: rgba(89, 99, 242, 0.302);
+  --expressive-gradient-green-end: rgba(0, 103, 56, 0.302);
+  --expressive-gradient-green-start: rgba(33, 185, 99, 0.302);
+  --expressive-gradient-nitro-green-end: rgba(20, 20, 202, 0.4);
+  --expressive-gradient-nitro-green-start: rgba(32, 188, 100, 0.4);
+  --expressive-gradient-nitro-pink-end: rgba(20, 20, 202, 0.4);
+  --expressive-gradient-nitro-pink-start: rgba(140, 20, 130, 0.4);
+  --expressive-gradient-pink-end: rgba(103, 0, 103, 0.302);
+  --expressive-gradient-pink-start: rgba(179, 36, 156, 0.302);
+  --expressive-gradient-purple-end: rgba(63, 23, 136, 0.302);
+  --expressive-gradient-purple-start: rgba(159, 86, 242, 0.302);
+  --expressive-gradient-tenure-badge-bronze-end: rgba(219, 60, 10, 0.302);
+  --expressive-gradient-tenure-badge-bronze-start: rgba(255, 146, 66, 0.302);
+  --expressive-gradient-tenure-badge-diamond-end: rgba(96, 43, 176, 0.302);
+  --expressive-gradient-tenure-badge-diamond-start: rgba(159, 86, 242, 0.302);
+  --expressive-gradient-tenure-badge-emerald-end: rgba(17, 142, 76, 0.302);
+  --expressive-gradient-tenure-badge-emerald-start: rgba(53, 238, 126, 0.302);
+  --expressive-gradient-tenure-badge-gold-end: rgba(252, 176, 20, 0.302);
+  --expressive-gradient-tenure-badge-gold-start: rgba(242, 185, 46, 0.302);
+  --expressive-gradient-tenure-badge-opal-end: rgba(0, 116, 225, 0.302);
+  --expressive-gradient-tenure-badge-opal-start: rgba(76, 182, 192, 0.302);
+  --expressive-gradient-tenure-badge-platinum-end: rgba(0, 106, 116, 0.302);
+  --expressive-gradient-tenure-badge-platinum-start: rgba(123, 205, 215, 0.302);
+  --expressive-gradient-tenure-badge-ruby-end: rgba(99, 7, 20, 0.302);
+  --expressive-gradient-tenure-badge-ruby-start: rgba(222, 70, 73, 0.302);
+  --expressive-gradient-tenure-badge-silver-end: rgba(66, 66, 76, 0.302);
+  --expressive-gradient-tenure-badge-silver-start: rgba(212, 212, 215, 0.302);
+  --global-banner-nitro-end: #000066;
+  --global-banner-nitro-icon: #ffffff;
+  --global-banner-nitro-middle: #273478;
+  --global-banner-nitro-start: #851d6b;
+  --global-banner-nitro-text: #ffffff;
+  --gradient-progress-pill-background: #606079; /* muted */
+  --guild-profile-banner-background-default: #121214;
+  --hexagon-campaign-promo-gradient-1: rgba(80, 96, 195, 0.6);
+  --hexagon-campaign-promo-gradient-2: rgba(154, 86, 195, 0.6);
+  --hexagon-campaign-promo-gradient-3: rgba(227, 128, 156, 0.6);
+  --hexagon-campaign-promo-gradient-4: rgba(232, 162, 82, 0.6);
+  --hexagon-campaign-promo-gradient-shade: rgba(0, 0, 0, 0.52);
+  --home-background: #141415; /* black */
+  --icon-brand: #798df9;
+  --icon-default: #878787; /* gray */
+  --icon-feedback-critical: #c48282; /* peach */
+  --icon-feedback-info: #7e98e8; /* iris */
+  --icon-feedback-notification: #d22d39;
+  --icon-feedback-positive: #b4d4cf; /* aqua */
+  --icon-feedback-warning: #f3be7c; /* yellow */
+  --icon-link: #878787; /* gray */
+  --icon-muted: #606079; /* muted */
+  --icon-overlay-dark: #000000;
+  --icon-overlay-light: #ffffff;
+  --icon-status-dnd: #d8647e; /* red */
+  --icon-status-idle: #f3be7c; /* yellow */
+  --icon-status-offline: #606079; /* muted */
+  --icon-status-online: #7fa563; /* green */
+  --icon-strong: #aeaed1; /* cyan */
+  --icon-subtle: #878787; /* gray */
+  --icon-voice-connected: #53ad71;
+  --icon-voice-disconnected: #f87e7a;
+  --icon-voice-muted: #d8647e; /* red */
+  --icon-voice-speaking: #3d9e60;
+  --inlinenotice-border-critical: rgba(211, 44, 58, 0.522);
+  --inlinenotice-border-info: rgba(0, 117, 226, 0.522);
+  --inlinenotice-border-positive: rgba(0, 132, 69, 0.522);
+  --inlinenotice-border-warning: rgba(249, 162, 0, 0.322);
+  --input-background-default: #1c1c21;
+  --input-background-error-default: rgba(216, 100, 126, 0.1);
+  --input-border-active: #6e94b2; /* blue */
+  --input-border-default: #1c1c2100;
+  --input-border-error-default: #d8647e; /* red */
+  --input-border-hover: rgba(96, 96, 121, 0.34);
+  --input-icon-default: #878787; /* gray */
+  --input-placeholder-text-default: #606079; /* muted */
+  --input-text-default: #aeaed1; /* cyan */
+  --input-text-error-default: #aeaed1; /* cyan */
+  --interactive-accent-background-active: #3a48a3;
+  --interactive-accent-background-default: rgba(148, 148, 156, 0.122);
+  --interactive-accent-background-hover: #5865f2;
+  --interactive-accent-background-selected: #5865f2;
+  --interactive-background-active: rgba(96, 96, 121, 0.26);
+  --interactive-background-default: rgba(153, 153, 153, 0.078);
+  --interactive-background-hover: rgba(96, 96, 121, 0.10);
+  --interactive-background-selected: #222228;
+  --interactive-icon-active: #aeaed1; /* cyan */
+  --interactive-icon-default: #878787; /* gray */
+  --interactive-icon-hover: #aeaed1; /* cyan */
+  --interactive-muted: #606079; /* muted */
+  --interactive-text-active: #aeaed1; /* cyan */
+  --interactive-text-default: #878787; /* gray */
+  --interactive-text-hover: #aeaed1; /* cyan */
+  --keyword-highlight-background: rgba(150, 150, 160, 0.2);
+  --mention-background: rgba(110, 148, 178, 0.1);
+  --mention-foreground: #7e98e8; /* iris */
+  --message-background-hover: rgba(37, 37, 48, 0.55);
+  --mobile-guildbar-icon-default: #abacb2;
+  --mobile-searchbar-gradient-background: #1a1a1e;
+  --modal-background: #141415; /* black */
+  --modal-footer-background: #141415; /* black */
+  --nitro-tab-gradient-center: #ff4cd2;
+  --nitro-tab-gradient-inner-ring: rgba(88, 101, 242, 0.5);
+  --nitro-tab-gradient-outer-ring: rgba(88, 101, 242, 0);
+  --notice-background-critical: #1c1c24; /* shadow */
+  --notice-background-info: #90a0b5; /* lavender */
+  --notice-background-positive: #7fa563; /* green */
+  --notice-background-warning: #e0a363; /* gold */
+  --notice-text-critical: #141415; /* black */
+  --notice-text-info: #141415; /* black */
+  --notice-text-positive: #141415; /* black */
+  --notice-text-warning: #141415; /* black */
+  --polls-victor-fill: rgba(127, 165, 99, 0.1);
+  --polls-voted-fill: rgba(110, 148, 178, 0.1);
+  --premium-nitro-pink-text: #fa4acd;
+  --progressbar-indicator-background: #6e94b2; /* blue */
+  --progressbar-track-background: #252530; /* graphite */
+  --quest-home-tab-gradient-blurple-center: #5865f2;
+  --quest-home-tab-gradient-blurple-inner: rgba(88, 101, 242, 0.5);
+  --quest-home-tab-gradient-blurple-outer: rgba(88, 101, 242, 0);
+  --quest-home-tab-gradient-bright-blue-center: #408eec;
+  --quest-home-tab-gradient-bright-blue-inner: rgba(0, 79, 154, 0.5);
+  --quest-home-tab-gradient-bright-blue-outer: rgba(0, 43, 93, 0);
+  --quest-home-tab-gradient-burnt-orange-center: #fe6e0d;
+  --quest-home-tab-gradient-burnt-orange-inner: rgba(217, 61, 9, 0.5);
+  --quest-home-tab-gradient-burnt-orange-outer: rgba(242, 94, 12, 0);
+  --quest-home-tab-gradient-copper-center: #e89361;
+  --quest-home-tab-gradient-copper-inner: rgba(201, 97, 33, 0.5);
+  --quest-home-tab-gradient-copper-outer: rgba(125, 45, 0, 0);
+  --quest-home-tab-gradient-crimson-center: #dc4247;
+  --quest-home-tab-gradient-crimson-inner: rgba(151, 29, 40, 0.5);
+  --quest-home-tab-gradient-crimson-outer: rgba(79, 0, 15, 0);
+  --quest-home-tab-gradient-forest-green-center: #005f30;
+  --quest-home-tab-gradient-forest-green-inner: rgba(0, 61, 25, 0.5);
+  --quest-home-tab-gradient-forest-green-outer: rgba(0, 29, 6, 0);
+  --quest-home-tab-gradient-golden-center: #ea9800;
+  --quest-home-tab-gradient-golden-inner: rgba(161, 93, 0, 0.5);
+  --quest-home-tab-gradient-golden-outer: rgba(115, 55, 0, 0);
+  --quest-home-tab-gradient-indigo-center: #5865f2;
+  --quest-home-tab-gradient-indigo-inner: rgba(22, 26, 138, 0.5);
+  --quest-home-tab-gradient-indigo-outer: rgba(0, 0, 102, 0);
+  --quest-home-tab-gradient-lemon-drop-center: #e79418;
+  --quest-home-tab-gradient-lemon-drop-inner: rgba(255, 224, 71, 0.5);
+  --quest-home-tab-gradient-lemon-drop-outer: rgba(255, 237, 150, 0);
+  --quest-home-tab-gradient-magenta-center: #ff4cd2;
+  --quest-home-tab-gradient-magenta-inner: rgba(179, 38, 156, 0.5);
+  --quest-home-tab-gradient-magenta-outer: rgba(102, 0, 102, 0);
+  --quest-home-tab-gradient-mint-center: #21bb63;
+  --quest-home-tab-gradient-mint-inner: rgba(16, 142, 77, 0.5);
+  --quest-home-tab-gradient-mint-outer: rgba(0, 102, 56, 0);
+  --quest-home-tab-gradient-silver-center: #7a7b83;
+  --quest-home-tab-gradient-silver-inner: rgba(50, 51, 57, 0.5);
+  --quest-home-tab-gradient-silver-outer: rgba(5, 5, 6, 0);
+  --quest-home-tab-gradient-teal-center: #28a7b1;
+  --quest-home-tab-gradient-teal-inner: rgba(0, 127, 138, 0.5);
+  --quest-home-tab-gradient-teal-outer: rgba(0, 102, 112, 0);
+  --quest-home-tab-gradient-violet-center: #a056f2;
+  --quest-home-tab-gradient-violet-inner: rgba(97, 44, 175, 0.5);
+  --quest-home-tab-gradient-violet-outer: rgba(29, 0, 102, 0);
+  --radio-background-active: #333738; /* onyx */
+  --radio-background-default: #252530; /* graphite */
+  --radio-background-hover: #333738; /* onyx */
+  --radio-background-selected-default: #6e94b2; /* blue */
+  --radio-background-selected-hover: #6e94b2; /* blue */
+  --radio-border-active: rgba(96, 96, 121, 0.34);
+  --radio-border-default: rgba(96, 96, 121, 0.34);
+  --radio-border-hover: rgba(96, 96, 121, 0.34);
+  --radio-border-selected-default: rgba(205, 205, 205, 0.1);
+  --radio-border-selected-hover: rgba(205, 205, 205, 0.1);
+  --radio-thumb-background-active: #141415; /* black */
+  --reaction-background-active: rgba(96, 96, 121, 0.26);
+  --reaction-background-default: rgba(96, 96, 121, 0.16);
+  --reaction-background-hover: rgba(96, 96, 121, 0.26);
+  --reaction-background-reacted-default: rgba(110, 148, 178, 0.2);
+  --reaction-background-reacted-hover: rgba(110, 148, 178, 0.3);
+  --reaction-border-active: rgba(96, 96, 121, 0.34);
+  --reaction-border-default: rgba(96, 96, 121, 0.18);
+  --reaction-border-hover: rgba(96, 96, 121, 0.18);
+  --reaction-border-reacted-default: #6e94b2; /* blue */
+  --reaction-text-active: #c3c3d5; /* lilac */
+  --reaction-text-default: #aeaed1; /* cyan */
+  --reaction-text-hover: #c3c3d5; /* lilac */
+  --reaction-text-reacted-default: #cdcdcd;
+  --scrollbar-auto-thumb: #333738; /* onyx */
+  --scrollbar-auto-track: rgba(0, 0, 0, 0);
+  --scrollbar-thin-thumb: #333738; /* onyx */
+  --scrollbar-thin-track: rgba(0, 0, 0, 0);
+  --slider-indicator-background: #6e94b2; /* blue */
+  --slider-track-background: #252530; /* graphite */
+  --spine-default: #606079; /* muted */
+  --standard-tab-gradient-center: #5865f2;
+  --standard-tab-gradient-inner-ring: rgba(88, 101, 242, 0.5);
+  --standard-tab-gradient-outer-ring: rgba(88, 101, 242, 0);
+  --status-danger: #d8647e; /* red */
+  --status-online: #7fa563; /* green */
+  --status-positive: #7fa563; /* green */
+  --status-positive-background: #7fa563; /* green */
+  --status-speaking: #7fa563; /* green */
+  --status-warning: #e8b589; /* amber */
+  --steam-review-text-mixed: #f49f00;
+  --steam-review-text-negative: #f06a67;
+  --steam-review-text-positive: #4d96ee;
+  --switch-background-default: #252530; /* graphite */
+  --switch-background-hover: #252530; /* graphite */
+  --switch-background-selected-default: #6e94b2; /* blue */
+  --switch-background-selected-hover: #6e94b2; /* blue */
+  --switch-border-default: rgba(96, 96, 121, 0.34);
+  --switch-border-hover: #90a0b5; /* lavender */
+  --switch-border-selected-default: rgba(96, 96, 121, 0.18);
+  --switch-border-selected-hover: #90a0b5; /* lavender */
+  --switch-thumb-background-default: #aeaed1; /* cyan */
+  --switch-thumb-background-selected-default: #141415; /* black */
+  --tabs-indicator-default: #798df9;
+  --tabs-indicator-overlay: #fbfbfb;
+  --text-brand: #7e98e8; /* iris */
+  --text-code: #e4e4e6;
+  --text-code-addition: #7ac991;
+  --text-code-attribute: #82b7f8;
+  --text-code-builtin: #f49f00;
+  --text-code-bullet: #82b7f8;
+  --text-code-comment: #999aa1;
+  --text-code-decorator: #f49f00;
+  --text-code-deletion: #ff9691;
+  --text-code-error: #ff9691;
+  --text-code-escape: #ff8be2;
+  --text-code-keyword: #ff9691;
+  --text-code-link: #82b7f8;
+  --text-code-namespace: #82b7f8;
+  --text-code-number: #efa275;
+  --text-code-operator: #ffaba6;
+  --text-code-property: #63c1ca;
+  --text-code-regexp: #73c48b;
+  --text-code-section: #ff9691;
+  --text-code-string: #73c48b;
+  --text-code-tag: #ff8be2;
+  --text-code-title: #9db0ff;
+  --text-code-type: #ff8be2;
+  --text-code-variable: #e4e4e6;
+  --text-default: #aeaed1; /* cyan */
+  --text-feedback-critical: #c48282; /* peach */
+  --text-feedback-info: #7e98e8; /* iris */
+  --text-feedback-positive: #b4d4cf; /* aqua */
+  --text-feedback-warning: #f3be7c; /* yellow */
+  --text-link: #7e98e8; /* iris */
+  --text-muted: #878787;
+  --text-overlay-light: #141415; /* black */
+  --text-status-dnd: #d8647e; /* red */
+  --text-status-idle: #f3be7c; /* yellow */
+  --text-status-offline: #606079; /* muted */
+  --text-status-online: #7fa563; /* green */
+  --text-strong: #c3c3d5; /* lilac */
+  --text-subtle: #878787; /* gray */
+  --text-voice-connected: #53ad71;
+  --text-voice-disconnected: #f87e7a;
+  --text-voice-speaking: #3d9e60;
+  --textbox-markdown-syntax: #878787; /* gray */
+  --toast-critical-background: rgba(210, 45, 57, 0.12);
+  --toast-critical-border: #e24d50;
+  --toast-success-background: rgba(0, 133, 69, 0.12);
+  --toast-success-border: #34995b;
+  --togglebutton-background-selected: rgba(87, 100, 243, 0.161);
+  --togglebutton-background-selected-active: rgba(150, 150, 160, 0.2);
+  --togglebutton-background-selected-hover: rgba(88, 100, 242, 0.239);
+  --togglebutton-border-active: rgba(88, 101, 242, 0.839);
+  --togglebutton-border-selected: #5865f2;
+  --togglebutton-critical-background-selected: rgba(214, 41, 58, 0.122);
+  --togglebutton-critical-background-selected-hover: rgba(211, 44, 56, 0.161);
+  --togglebutton-critical-border-active: rgba(211, 44, 56, 0.322);
+  --togglebutton-critical-icon-active: #da3e44;
+  --togglebutton-critical-icon-default: #efeff1;
+  --togglebutton-critical-icon-hover: #efeff1;
+  --togglebutton-critical-icon-selected: #da3e44;
+  --togglebutton-critical-icon-selected-hover: #da3e44;
+  --togglebutton-icon-active: #efeff1;
+  --togglebutton-icon-default: #efeff1;
+  --togglebutton-icon-hover: #efeff1;
+  --togglebutton-icon-only-icon-active: #fbfbfb;
+  --togglebutton-icon-only-icon-default: #efeff1;
+  --togglebutton-icon-only-icon-hover: #fbfbfb;
+  --togglebutton-icon-only-icon-selected: #fbfbfb;
+  --togglebutton-icon-only-icon-selected-hover: #fbfbfb;
+  --togglebutton-icon-selected: #fbfbfb;
+  --togglebutton-icon-selected-hover: #fbfbfb;
+  --user-profile-background-hover: rgba(96, 96, 121, 0.16);
+  --user-profile-border: rgba(96, 96, 121, 0.34);
+  --user-profile-note-background-focus: #141415; /* black */
+  --user-profile-overlay-background: #141415; /* black */
+  --user-profile-overlay-background-hover: rgba(96, 96, 121, 0.16);
+  --user-profile-toolbar-background: #1c1c24; /* shadow */
+  --user-profile-toolbar-border: rgba(96, 96, 121, 0.34);
+  --white: #c3c3d5;
+}
+
+/* JetBrains Mono with the web theme's -0.336px letter-spacing built in, since
+   native text has no letter-spacing. */
+@font-face {
+  font-family: "gg sans";
+  src: url("fonts/VagueMono.ttc");
+}
+@font-face {
+  font-family: "gg sans mono";
+  src: url("fonts/VagueMono.ttc");
+}
+
+/* ── Frame ─────────────────────────────────────────────────────────── */
+
+/* The web theme gives the title bar no row of its own: panels start 11px from
+   the top, and only the server rail leaves room for the window buttons. */
+#workspace #app-title {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+#title-bar #nav-back,
+#title-bar #nav-forward,
+#title-bar #app-title,
+#title-bar #bug-reporter {
+  display: none;
+}
+
+/* The window behind is the same #141415, so the body can let the title bar's
+   row show through. */
+#workspace #app-body,
+#app-body > div,
+#app-body > div > div:not([id]),
+#app-body > div > div:not([id]) > div:not([id]) {
+  background: #00000000;
+}
+/* The inbox button sits in the channel header, over the panel. */
+#title-bar {
+  height: 36px;
+  overflow: visible;
+}
+#title-bar #inbox {
+  position: relative;
+  top: 20px;
+  right: 1px;
+}
+#title-bar #inbox svg {
+  width: 20px;
+  height: 20px;
+}
+#app-body #channel-header {
+  padding-right: 48px;
+}
+
+/* Every frame is a box behind its panel's content. Native paints a panel's own
+   border over its children, which would cut through the labels. */
+#channel-header::before,
+#chat-messages-section::before,
+#friends-header::before,
+#friends-tab-panel::before,
+#friends-active-now::before,
+#account-row::before,
+#rail-nav::before,
+#sidebar-nav::before,
+#member-list-aside::before,
+#dm-profile-aside::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 1.5dpx solid var(--v24-line);
+}
+#app-body #channel-header,
+#chat-pane #chat-messages-section,
+#friends-main #friends-header,
+#friends-main #friends-tab-panel,
+#friends-main #friends-active-now,
+#user-panels-host #user-panels {
+  border-width: 0;
+  border-radius: 0;
+  background: #00000000;
+}
+#user-panels-host #user-panels {
+  background: var(--v24-bg);
+}
+#app-body #channel-header {
+  height: 52px;
+  margin: 12px 12px 0 12px;
+}
+#app-body #chat-pane {
+  margin: 26px 12px 12px 12px;
+}
+
+/* These always fill the window's height, so their frame stops short. */
+#app-body #rail-nav {
+  width: 68px;
+  height: 100%;
+  margin: 36px 0 0 12px;
+  overflow: visible;
+  background: var(--v24-bg);
+}
+#rail-nav::before {
+  bottom: -26px;
+}
+#rail-nav #rail {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: -24px;
+  padding-top: 12px;
+  width: auto;
+  height: auto;
+}
+
+#app-body #sidebar-nav {
+  width: auto;
+  margin: 12px 0 0 19px;
+  border-width: 0;
+  background: var(--v24-bg);
+}
+#sidebar-nav #channels {
+  margin-bottom: 27px;
+}
+
+#app-body #member-list-aside,
+#app-body #dm-profile-aside {
+  padding: 28px 14px 14px 2px;
+  background: #00000000;
+  border-width: 0;
+}
+#member-list-aside::before,
+#dm-profile-aside::before {
+  top: 26px;
+  left: 0;
+  right: 12px;
+  bottom: 12px;
+}
+
+/* The input is a panel of its own, level with the account panel. Discord sizes
+   the composer itself so it can grow with a draft; the frame is drawn round
+   whatever size that is. */
+#chat-messages-section::before {
+  bottom: 29px;
+}
+#chat-messages-section #chat-messages {
+  margin-bottom: 31px;
+}
+#chat-pane #composer-area {
+  margin: 0 -8px -7px -8px;
+}
+#composer-area > div,
+#composer-area > div > div,
+#composer-area > div > div > div,
+#composer-area #composer-backing {
+  background: #00000000;
+  border-width: 0;
+}
+#composer-area #composer-scroller {
+  overflow: visible;
+}
+#composer-scroller::before {
+  content: "";
+  position: absolute;
+  top: -1.5px;
+  left: 0;
+  right: 0;
+  bottom: -1.5px;
+  background: var(--v24-bg);
+  border: 1.5dpx solid var(--v24-line);
+}
+
+/* Account panel, only under the channel list. It paints the gap above and
+   below itself over the channel list's frame, so the two stay 10px apart
+   however tall a call makes it. */
+/* Native outlines this one itself, so its own frame only makes up the rest. */
+#account-row::before {
+  border-width: 0.5dpx;
+}
+#user-panels-host #user-panels {
+  width: auto;
+  margin: 0 -9px 4px 84.5px;
+}
+#user-panels::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 0;
+  right: 0;
+  height: 13px;
+  border-top-width: 1.5dpx;
+  border-color: var(--v24-line);
+  background: var(--v24-bg);
+}
+#user-panels::after {
+  content: "";
+  position: absolute;
+  bottom: -13px;
+  left: 0;
+  right: 0;
+  height: 13px;
+  background: var(--v24-bg);
+}
+#user-panels-host,
+#user-panels-host #user-panels {
+  overflow: visible;
+}
+#user-panels #account-row {
+  padding: 11.4px 9px;
+}
+#account-row #account-trigger {
+  padding: 0;
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+/* Native seams and scroll fades the web theme does without. */
+#app-body > div > div:not([id]) {
+  border-width: 0;
+}
+#rail-nav > div:nth-child(4) {
+  display: none;
+}
+
+/* ── Panel labels ──────────────────────────────────────────────────── */
+#rail-nav::after,
+#sidebar-nav::after,
+#channel-header::after,
+#chat-messages-section::after,
+#composer-scroller::after,
+#member-list-aside::after,
+#friends-header::after,
+#friends-tab-panel::after,
+#friends-active-now::after,
+#user-panels #account-row::after {
+  position: absolute;
+  top: -10px;
+  left: 8px;
+  padding: 0 4px;
+  font-size: 16px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--v24-label);
+  background: var(--v24-bg);
+}
+#rail-nav::after           { content: "nav"; }
+#sidebar-nav::after        { content: "channels"; }
+#channel-header::after     { content: "channel"; }
+#chat-messages-section::after { content: "chat"; }
+#composer-scroller::after  { content: "input"; }
+#member-list-aside::after  { content: "members"; top: 16px; left: 8px; }
+#friends-header::after     { content: "friends"; }
+#friends-tab-panel::after  { content: "list"; }
+#friends-active-now::after { content: "activity"; }
+#user-panels #account-row::after { content: "user"; }
+#rail-nav,
+#sidebar-nav,
+#app-body #channel-header,
+#app-body #chat-pane,
+#chat-pane #chat-messages-section,
+#chat-pane #composer-area,
+#user-panels #account-row,
+#friends-main #friends-header,
+#friends-main #friends-tab-panel,
+#friends-main #friends-active-now {
+  overflow: visible;
+}
+
+/* ── Colours the web theme sets on elements rather than tokens ─────── */
+#dm-list #dm-top-item svg {
+  color: var(--vague-muted);
+}
+#channel-header svg,
+#friends-header svg,
+#title-bar #inbox svg {
+  color: var(--vague-gray);
+}
+#chat-divider::text {
+  color: var(--vague-muted);
+}
+#dm-profile-aside #profile {
+  background: var(--v24-bg);
+  width: auto;
+  border-width: 0;
+}
+#dm-list #dm-header svg {
+  color: var(--vague-gray);
+}
+/* The name in a system message ("X started a call"). */
+#chat-visit-\{\} #el > #chat-row-* #word::text {
+  color: var(--vague-cyan);
+}
+#message-time-text::text {
+  color: var(--vague-muted);
+}
+
+/* ── Profile pane ──────────────────────────────────────────────────── */
+/* The banner is painted with round corners and a round hole for the avatar.
+   Moved up, its corners leave the card, which clips them; the avatar follows,
+   and a square in the card's colour covers the hole. */
+#profile-body #profile-banner {
+  margin-top: -7px;
+}
+#profile-body #profile-avatar {
+  position: relative;
+  top: -7px;
+}
+#profile-avatar-face > node {
+  margin-left: 4px;
+  margin-top: 4px;
+}
+#profile-avatar::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  right: -6px;
+  bottom: -6px;
+  background: var(--v24-bg);
+}
+#dm-profile-aside #pb-friend,
+#dm-profile-aside #pb-more {
+  border-radius: 0;
+}
+#dm-profile-aside #pb-friend::box,
+#dm-profile-aside #pb-more::box {
+  border-radius: 0;
+}
+
+/* ── Channel list ──────────────────────────────────────────────────── */
+/* ── Square pictures ───────────────────────────────────────────────── */
+#root::image,
+#root::box {
+  border-radius: 0;
+}
+
+/* ── Friends ───────────────────────────────────────────────────────── */
+#friends-main #friends-header {
+  height: 52px;
+  margin: 12px 12px 0 12px;
+  padding-right: 48px;
+}
+#friends-main #friends-tab-panel {
+  height: auto;
+  margin: 12px 0 12px 12px;
+}
+#friends-main #friends-active-now {
+  max-width: 360px;
+  height: auto;
+  margin: 12px;
+}
+#friends-list #friend::text {
+  color: var(--vague-muted);
+}
+#friends-list #friend-row-name::text {
+  color: var(--vague-lilac);
+}
+#app-body #friends-main {
+  background: #00000000;
+}
+
+/* ── Server view ───────────────────────────────────────────────────── */
+/* What the QuickCSS beside the web theme hides. */
+#guild-header-row #guild-header-invite,
+#guild-header-row #guild-header-badge-tip,
+#composer-scroller #gift {
+  display: none;
+}
+#app-body #pending-member-notice {
+  margin: 10px 0 0 13px;
+  background: #262a33;
+}
+
+/* ── Server rail ───────────────────────────────────────────────────── */
+/* Native draws its app frame in this token too, which is set to the
+   background to hide it, so the divider is given its colour back here. */
+#rail-list > div:not([id]) > div:not([id]) {
+  background-tint: #2e2e37;
+}
+/* ── Presence badges ───────────────────────────────────────────────── */
+/* They hang 2.4px off the corner. Squared by the vague24-squares plugin. */
+#dm-avatar > node,
+#friend-avatar > node,
+#user-panel-avatar > node,
+#member-avatar-* > node,
+#dm-header-avatar-image #mana-avatar > node {
+  margin-left: 2.4px;
+  margin-top: 2.4px;
+}
+#dm-official::text,
+#dm-official::icon {
+  color: var(--vague-black);
+}
+
+#chat-messages div,
+#profile div {
+  border-radius: 0;
+}
+
+/* ── Messages ──────────────────────────────────────────────────────── */
+/* Mentions in the accent rather than Discord's gold: the row's fill, which
+   keeps Discord's own faint alpha, then the bar beside it. */
+#msg > * > * > * > #el:not(:first-child) {
+  background-tint: #b4c8ff;
+}
+#msg > * > * > * > * > div:not([id]) {
+  background-tint: var(--vague-iris);
+}
+#chat-rows #chat-divider {
+  height: 3px;
+}
+#composer-scroller #sunbird-composer-* svg {
+  color: var(--vague-iris);
+}

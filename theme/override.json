@@ -1,0 +1,16 @@
+{
+ "text-muted": "#878787",
+ "input-background-default": "#1c1c21",
+ "message-mentioned-background-default": "rgba(110, 148, 178, 0.16)",
+ "message-mentioned-background-hover": "rgba(110, 148, 178, 0.22)",
+ "interactive-background-selected": "#222228",
+ "app-frame-border": "#141415",
+ "background-mod-strong": "#222228",
+ "white": "#c3c3d5",
+ "background-mod-normal": "#222228",
+ "input-border-default": "#1c1c2100",
+ "control-secondary-background-default": "#1f1f25",
+ "control-secondary-border-default": "#1f1f2500",
+ "interactive-background-hover": "rgba(96, 96, 121, 0.10)",
+ "border-subtle": "#26262e"
+}

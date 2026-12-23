@@ -1,0 +1,36 @@
+/**
+ * @name Vague24
+ * @description Vague palette on system24's terminal layout, for native Discord.
+ * @author Based on system24 by refact0r and Vague by vague-theme
+ * @version 3.0.0
+ * @source https://github.com/refact0r/system24
+ */
+
+:root {
+  /* Vague palette */
+@@PALETTE@@
+
+  /* system24 frame */
+  --v24-bg: #141415;                      /* every panel, and the gaps between them */
+  --v24-line: #26262e;                    /* solid frames, as system24 draws them */
+  --v24-line-hover: #4a4a5e;
+  --v24-label: #55556c;                   /* quieter than any text */
+  --v24-select: #222228;                  /* selected rows, fields and buttons */
+
+  --radius-scale: 0;                      /* --unrounding: on */
+
+  /* Discord's colour tokens, each resolved from the web theme as it renders. */
+@@TOKENS@@
+}
+
+/* JetBrains Mono with the web theme's -0.336px letter-spacing built in, since
+   native text has no letter-spacing. */
+@font-face {
+  font-family: "gg sans";
+  src: url("fonts/VagueMono.ttc");
+}
+@font-face {
+  font-family: "gg sans mono";
+  src: url("fonts/VagueMono.ttc");
+}
+

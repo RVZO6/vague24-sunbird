@@ -1,0 +1,405 @@
+/* ── Frame ─────────────────────────────────────────────────────────── */
+
+/* The web theme gives the title bar no row of its own: panels start 11px from
+   the top, and only the server rail leaves room for the window buttons. */
+#workspace #app-title {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+#title-bar #nav-back,
+#title-bar #nav-forward,
+#title-bar #app-title,
+#title-bar #bug-reporter {
+  display: none;
+}
+
+/* The window behind is the same #141415, so the body can let the title bar's
+   row show through. */
+#workspace #app-body,
+#app-body > div,
+#app-body > div > div:not([id]),
+#app-body > div > div:not([id]) > div:not([id]) {
+  background: #00000000;
+}
+/* The inbox button sits in the channel header, over the panel. */
+#title-bar {
+  height: 36px;
+  overflow: visible;
+}
+#title-bar #inbox {
+  position: relative;
+  top: 20px;
+  right: 1px;
+}
+#title-bar #inbox svg {
+  width: 20px;
+  height: 20px;
+}
+#app-body #channel-header {
+  padding-right: 48px;
+}
+
+/* Every frame is a box behind its panel's content. Native paints a panel's own
+   border over its children, which would cut through the labels. */
+#channel-header::before,
+#chat-messages-section::before,
+#friends-header::before,
+#friends-tab-panel::before,
+#friends-active-now::before,
+#account-row::before,
+#rail-nav::before,
+#sidebar-nav::before,
+#member-list-aside::before,
+#dm-profile-aside::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 1.5dpx solid var(--v24-line);
+}
+#app-body #channel-header,
+#chat-pane #chat-messages-section,
+#friends-main #friends-header,
+#friends-main #friends-tab-panel,
+#friends-main #friends-active-now,
+#user-panels-host #user-panels {
+  border-width: 0;
+  border-radius: 0;
+  background: #00000000;
+}
+#user-panels-host #user-panels {
+  background: var(--v24-bg);
+}
+#app-body #channel-header {
+  height: 52px;
+  margin: 12px 12px 0 12px;
+}
+#app-body #chat-pane {
+  margin: 26px 12px 12px 12px;
+}
+
+/* These always fill the window's height, so their frame stops short. */
+#app-body #rail-nav {
+  width: 68px;
+  height: 100%;
+  margin: 36px 0 0 12px;
+  overflow: visible;
+  background: var(--v24-bg);
+}
+#rail-nav::before {
+  bottom: -26px;
+}
+#rail-nav #rail {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: -24px;
+  padding-top: 12px;
+  width: auto;
+  height: auto;
+}
+
+#app-body #sidebar-nav {
+  width: auto;
+  margin: 12px 0 0 19px;
+  border-width: 0;
+  background: var(--v24-bg);
+}
+#sidebar-nav #channels {
+  margin-bottom: 27px;
+}
+
+#app-body #member-list-aside,
+#app-body #dm-profile-aside {
+  padding: 28px 14px 14px 2px;
+  background: #00000000;
+  border-width: 0;
+}
+#member-list-aside::before,
+#dm-profile-aside::before {
+  top: 26px;
+  left: 0;
+  right: 12px;
+  bottom: 12px;
+}
+
+/* The input is a panel of its own, level with the account panel. Discord sizes
+   the composer itself so it can grow with a draft; the frame is drawn round
+   whatever size that is. */
+#chat-messages-section::before {
+  bottom: 29px;
+}
+#chat-messages-section #chat-messages {
+  margin-bottom: 31px;
+}
+#chat-pane #composer-area {
+  margin: 0 -8px -7px -8px;
+}
+#composer-area > div,
+#composer-area > div > div,
+#composer-area > div > div > div,
+#composer-area #composer-backing {
+  background: #00000000;
+  border-width: 0;
+}
+#composer-area #composer-scroller {
+  overflow: visible;
+}
+#composer-scroller::before {
+  content: "";
+  position: absolute;
+  top: -1.5px;
+  left: 0;
+  right: 0;
+  bottom: -1.5px;
+  background: var(--v24-bg);
+  border: 1.5dpx solid var(--v24-line);
+}
+
+/* Account panel, only under the channel list. It paints the gap above and
+   below itself over the channel list's frame, so the two stay 10px apart
+   however tall a call makes it. */
+/* Native outlines this one itself, so its own frame only makes up the rest. */
+#account-row::before {
+  border-width: 0.5dpx;
+}
+#user-panels-host #user-panels {
+  width: auto;
+  margin: 0 -9px 4px 84.5px;
+}
+#user-panels::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 0;
+  right: 0;
+  height: 13px;
+  border-top-width: 1.5dpx;
+  border-color: var(--v24-line);
+  background: var(--v24-bg);
+}
+#user-panels::after {
+  content: "";
+  position: absolute;
+  bottom: -13px;
+  left: 0;
+  right: 0;
+  height: 13px;
+  background: var(--v24-bg);
+}
+#user-panels-host,
+#user-panels-host #user-panels {
+  overflow: visible;
+}
+#user-panels #account-row {
+  padding: 11.4px 9px;
+}
+#account-row #account-trigger {
+  padding: 0;
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+/* Native seams and scroll fades the web theme does without. */
+#app-body > div > div:not([id]) {
+  border-width: 0;
+}
+#rail-nav > div:nth-child(4) {
+  display: none;
+}
+
+/* ── Panel labels ──────────────────────────────────────────────────── */
+#rail-nav::after,
+#sidebar-nav::after,
+#channel-header::after,
+#chat-messages-section::after,
+#composer-scroller::after,
+#member-list-aside::after,
+#friends-header::after,
+#friends-tab-panel::after,
+#friends-active-now::after,
+#user-panels #account-row::after {
+  position: absolute;
+  top: -10px;
+  left: 8px;
+  padding: 0 4px;
+  font-size: 16px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--v24-label);
+  background: var(--v24-bg);
+}
+#rail-nav::after           { content: "nav"; }
+#sidebar-nav::after        { content: "channels"; }
+#channel-header::after     { content: "channel"; }
+#chat-messages-section::after { content: "chat"; }
+#composer-scroller::after  { content: "input"; }
+#member-list-aside::after  { content: "members"; top: 16px; left: 8px; }
+#friends-header::after     { content: "friends"; }
+#friends-tab-panel::after  { content: "list"; }
+#friends-active-now::after { content: "activity"; }
+#user-panels #account-row::after { content: "user"; }
+#rail-nav,
+#sidebar-nav,
+#app-body #channel-header,
+#app-body #chat-pane,
+#chat-pane #chat-messages-section,
+#chat-pane #composer-area,
+#user-panels #account-row,
+#friends-main #friends-header,
+#friends-main #friends-tab-panel,
+#friends-main #friends-active-now {
+  overflow: visible;
+}
+
+/* ── Colours the web theme sets on elements rather than tokens ─────── */
+#dm-list #dm-top-item svg {
+  color: var(--vague-muted);
+}
+#channel-header svg,
+#friends-header svg,
+#title-bar #inbox svg {
+  color: var(--vague-gray);
+}
+#chat-divider::text {
+  color: var(--vague-muted);
+}
+#dm-profile-aside #profile {
+  background: var(--v24-bg);
+  width: auto;
+  border-width: 0;
+}
+#dm-list #dm-header svg {
+  color: var(--vague-gray);
+}
+/* The name in a system message ("X started a call"). */
+#chat-visit-\{\} #el > #chat-row-* #word::text {
+  color: var(--vague-cyan);
+}
+#message-time-text::text {
+  color: var(--vague-muted);
+}
+
+/* ── Profile pane ──────────────────────────────────────────────────── */
+/* The banner is painted with round corners and a round hole for the avatar.
+   Moved up, its corners leave the card, which clips them; the avatar follows,
+   and a square in the card's colour covers the hole. */
+#profile-body #profile-banner {
+  margin-top: -7px;
+}
+#profile-body #profile-avatar {
+  position: relative;
+  top: -7px;
+}
+#profile-avatar-face > node {
+  margin-left: 4px;
+  margin-top: 4px;
+}
+#profile-avatar::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  right: -6px;
+  bottom: -6px;
+  background: var(--v24-bg);
+}
+#dm-profile-aside #pb-friend,
+#dm-profile-aside #pb-more {
+  border-radius: 0;
+}
+#dm-profile-aside #pb-friend::box,
+#dm-profile-aside #pb-more::box {
+  border-radius: 0;
+}
+
+/* ── Channel list ──────────────────────────────────────────────────── */
+/* ── Square pictures ───────────────────────────────────────────────── */
+#root::image,
+#root::box {
+  border-radius: 0;
+}
+
+/* ── Friends ───────────────────────────────────────────────────────── */
+#friends-main #friends-header {
+  height: 52px;
+  margin: 12px 12px 0 12px;
+  padding-right: 48px;
+}
+#friends-main #friends-tab-panel {
+  height: auto;
+  margin: 12px 0 12px 12px;
+}
+#friends-main #friends-active-now {
+  max-width: 360px;
+  height: auto;
+  margin: 12px;
+}
+#friends-list #friend::text {
+  color: var(--vague-muted);
+}
+#friends-list #friend-row-name::text {
+  color: var(--vague-lilac);
+}
+#app-body #friends-main {
+  background: #00000000;
+}
+
+/* ── Server view ───────────────────────────────────────────────────── */
+/* What the QuickCSS beside the web theme hides. */
+#guild-header-row #guild-header-invite,
+#guild-header-row #guild-header-badge-tip,
+#composer-scroller #gift {
+  display: none;
+}
+#app-body #pending-member-notice {
+  margin: 10px 0 0 13px;
+  background: #262a33;
+}
+
+/* ── Server rail ───────────────────────────────────────────────────── */
+/* Native draws its app frame in this token too, which is set to the
+   background to hide it, so the divider is given its colour back here. */
+#rail-list > div:not([id]) > div:not([id]) {
+  background-tint: #2e2e37;
+}
+/* ── Presence badges ───────────────────────────────────────────────── */
+/* They hang 2.4px off the corner. Squared by the vague24-squares plugin. */
+#dm-avatar > node,
+#friend-avatar > node,
+#user-panel-avatar > node,
+#member-avatar-* > node,
+#dm-header-avatar-image #mana-avatar > node {
+  margin-left: 2.4px;
+  margin-top: 2.4px;
+}
+#dm-official::text,
+#dm-official::icon {
+  color: var(--vague-black);
+}
+
+#chat-messages div,
+#profile div {
+  border-radius: 0;
+}
+
+/* ── Messages ──────────────────────────────────────────────────────── */
+/* Mentions in the accent rather than Discord's gold: the row's fill, which
+   keeps Discord's own faint alpha, then the bar beside it. */
+#msg > * > * > * > #el:not(:first-child) {
+  background-tint: #b4c8ff;
+}
+#msg > * > * > * > * > div:not([id]) {
+  background-tint: var(--vague-iris);
+}
+#chat-rows #chat-divider {
+  height: 3px;
+}
+#composer-scroller #sunbird-composer-* svg {
+  color: var(--vague-iris);
+}
