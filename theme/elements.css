@@ -134,8 +134,11 @@
 #chat-messages-section::before {
   bottom: 29px;
 }
-#chat-messages-section #chat-messages {
-  margin-bottom: 31px;
+/* Discord sizes the list to fill its section, so only padding clips messages at
+   the frame. The top leaves room for the label. */
+#chat-pane #chat-messages-section {
+  padding-top: 8px;
+  padding-bottom: 31px;
 }
 #chat-pane #composer-area {
   margin: 0 -8px -7px -8px;
