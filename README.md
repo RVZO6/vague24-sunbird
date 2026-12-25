@@ -6,7 +6,7 @@ client through [Sunbird](https://github.com/sunbird-tools/sunbird).
 
 Labelled panels with solid frames, square corners and JetBrains Mono.
 
-Made and tested on macOS (Apple silicon) with Discord 2.0.101321 and Sunbird
+Made and tested on macOS (Apple silicon) with Discord 2.0.101652 and Sunbird
 2026.12.21. It targets Discord's native element IDs, which can change with an
 update. Not affiliated with Discord, Sunbird, system24 or Vague.
 
@@ -25,9 +25,9 @@ Then pick Vague24 in Sunbird's Themes settings.
 
 ## Square icons (optional)
 
-A theme can't reach the shapes Discord cuts server icons, avatars, status badges
-and folders into. `plugin/` is a small native plugin that makes them square. Apple
-silicon only, and it needs Xcode's command line tools.
+A theme can't reach the shapes Discord cuts server icons, avatars, status badges,
+speaking rings and folders into. `plugin/` is a small native plugin that makes them
+square. Apple silicon only, and it needs Xcode's command line tools.
 
 ```sh
 plugin/build.sh
@@ -37,7 +37,7 @@ cp plugin/vague24-squares.js "$HOME/Library/Application Support/libdiscord/sunbi
 Restart Sunbird, allow the plugin's native code, then accept the restart it offers.
 
 **Native code can do anything Discord can, including read your messages and token.**
-Read [`square.c`](plugin/square.c) before you allow it. It finds four of Discord's
+Read [`square.c`](plugin/square.c) before you allow it. It finds three of Discord's
 functions by signature and hooks them. On a Discord build it doesn't recognise, it
 logs a warning and leaves those shapes round.
 
@@ -46,7 +46,8 @@ Hooking the client is at your own risk: Discord's terms don't allow modified cli
 ## Known gaps
 
 - Images in messages keep their rounded corners.
-- Not checked during a voice call.
+- Speaking rings were checked with a forced ring in the member list, not yet in a
+  live call.
 
 ## Building
 

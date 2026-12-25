@@ -1,5 +1,5 @@
-// @description Square server icons, avatars and presence badges, for Vague24. The parts of system24's unrounding a theme can't reach.
-// @version 1.0.0
+// @description Square server icons, avatars, presence badges and speaking rings, for Vague24. The parts of system24's unrounding a theme can't reach.
+// @version 1.1.0
 // @author Vague24
 // @platform macos-arm64
 // @permissions native

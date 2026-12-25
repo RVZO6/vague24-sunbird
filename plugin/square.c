@@ -1,10 +1,10 @@
 // Vague24 squares: the parts of system24's "unrounding" that a Sunbird theme
 // cannot reach. Discord cuts server icons and avatars to shape on the CPU, by
-// multiplying their pixels with an alpha mask, and draws presence badges from a
-// small vector shape and a colour. This hands both a square instead.
+// multiplying their pixels with an alpha mask, and draws presence badges and the
+// ring around someone talking by filling one with a colour. This hands it square
+// ones instead.
 #include <mach-o/dyld.h>
 #include <mach-o/getsect.h>
-#include <pthread.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -31,13 +31,13 @@ struct api {
 // the badge out.
 #define BADGE_FILL .8f
 #define BADGE_NOTCH .64f
+// The same notch, of the avatar's width: 8px less 2.4px, and the gap, of 32px.
+#define RING_NOTCH .225f
 
 static void (*mask_original)(void *, const uint8_t *, size_t, size_t, size_t, const uint8_t *, size_t, uint32_t, uint32_t);
-static void *(*shape_original)(void *, void *, void *, uint64_t, uint32_t, uint32_t);
 struct bytes { size_t cap; uint8_t *ptr; size_t len; };
-static void (*cover_original)(struct bytes *, void *, uint32_t, uint32_t);
+static void *(*tint_original)(const uint8_t *, size_t, void *, uint64_t, uint32_t, uint32_t, void *);
 static struct bytes (*blob_original)(void *, void *, void *, size_t, size_t, void *);
-static _Thread_local bool in_badge;
 
 static bool clear_at(const uint8_t *mask, uint32_t w, uint32_t h, float x, float y) {
   return mask[(uint32_t)(y * h) * (size_t)w + (uint32_t)(x * w)] < 128;
@@ -82,7 +82,7 @@ static void mask_square(void *out, const uint8_t *src, size_t len, size_t sw, si
 // The shape itself, which a colour fills for the home button and folders.
 static struct bytes blob_square(void *shape, void *cut, void *more, size_t w, size_t h, void *ctx) {
   struct bytes made = blob_original(shape, cut, more, w, h, ctx);
-  if (in_badge || made.cap == SIZE_MAX || !made.len || made.len > 1 << 20) return made;
+  if (made.cap == SIZE_MAX || !made.len || made.len > 1 << 20) return made;
   uint8_t *square = malloc(made.len);
   if (square && square_up(square, made.ptr, made.len, (uint32_t)w, (uint32_t)h)) memcpy(made.ptr, square, made.len);
   free(square);
@@ -95,30 +95,53 @@ static const struct { uint32_t from, to; } BADGES[] = {
   {0xd83a41, 0xd8647e}, {0x84858d, 0x606079}, {0x82838b, 0x606079}, {0x9147ff, 0xbb9dbd},
 };
 
-static void *shape_square(void *ctx, void *shape, void *extra, uint64_t color, uint32_t w, uint32_t h) {
-  // Option<[r, g, b, a]>: a tag byte, then the colour.
-  if ((color & 0xff) == 1 && w <= 96 && h <= 96) {
-    uint32_t rgb = (uint32_t)((color >> 8 & 0xff) << 16 | (color >> 16 & 0xff) << 8 | (color >> 24 & 0xff));
-    for (size_t i = 0; i < sizeof BADGES / sizeof *BADGES; i++) {
-      if (BADGES[i].from != rgb) continue;
-      uint64_t to = BADGES[i].to;
-      color = (color & ~0xffffff00ull) | (to >> 16 & 0xff) << 8 | (to >> 8 & 0xff) << 16 | (to & 0xff) << 24;
-      in_badge = true;
-      void *image = shape_original(ctx, shape, extra, color, w, h);
-      in_badge = false;
-      return image;
-    }
+// Fills `out` with a square ring as thick as the round one in `cover`: what the
+// ring has from its left edge inwards goes around all four sides. False for
+// anything but a round ring.
+static bool square_ring(uint8_t *out, const uint8_t *cover, uint32_t w, uint32_t h) {
+  uint32_t half = w / 2, peak = 0;
+  if (w != h || w < 8 || !clear_at(cover, w, h, .5f, .5f) || !clear_at(cover, w, h, .05f, .05f)) return false;
+  const uint8_t *side = cover + half * (size_t)w;
+  for (uint32_t d = 0; d < half; d++) {
+    if (abs(side[d] - side[w - 1 - d]) > 48 || abs(side[d] - cover[d * (size_t)w + half]) > 48) return false;
+    if (side[d] > side[peak]) peak = d;
   }
-  return shape_original(ctx, shape, extra, color, w, h);
+  // The ring is near the edge, and nothing is inside it.
+  if (side[peak] < 128 || peak > w / 5) return false;
+  for (uint32_t d = w / 4; d < half; d++) if (side[d] > 32) return false;
+  // Still a ring halfway round: 0.7071 along the diagonal.
+  uint32_t near = (uint32_t)(half - (half - peak) * .7071f), far = w - 1 - near;
+  if (!near || cover[near * (size_t)w + near] + cover[(near - 1) * (size_t)w + near - 1] + cover[(near + 1) * (size_t)w + near + 1] < 96) return false;
+  bool badge = cover[far * (size_t)w + far] + cover[(far - 1) * (size_t)w + far - 1] + cover[(far + 1) * (size_t)w + far + 1] < 96;
+  uint32_t cut = badge ? w - (uint32_t)(w * RING_NOTCH + .5f) : w;
+  for (uint32_t y = 0; y < h; y++)
+    for (uint32_t x = 0; x < w; x++) {
+      uint32_t dx = x < w - 1 - x ? x : w - 1 - x, dy = y < h - 1 - y ? y : h - 1 - y, d = dx < dy ? dx : dy;
+      out[y * (size_t)w + x] = x >= cut && y >= cut ? 0 : side[d < half ? d : half - 1];
+    }
+  return true;
 }
 
-static void cover_square(struct bytes *out, void *tree, uint32_t w, uint32_t h) {
-  cover_original(out, tree, w, h);
-  if (!in_badge || out->cap == SIZE_MAX || out->len != (size_t)w * h) return;
-  uint32_t side = (uint32_t)(w * BADGE_FILL + .5f);
-  if (side > h) side = h;
-  memset(out->ptr, 0, out->len);
-  for (uint32_t row = h - side; row < h; row++) memset(out->ptr + row * (size_t)w + (w - side), 255, side);
+static void *tint_square(const uint8_t *cover, size_t len, void *picture, uint64_t color, uint32_t w, uint32_t h, void *more) {
+  // Option<[r, g, b, a]>: a tag byte, then the colour.
+  uint32_t rgb = (uint32_t)((color >> 8 & 0xff) << 16 | (color >> 16 & 0xff) << 8 | (color >> 24 & 0xff));
+  if (picture || (color & 0xff) != 1 || !w || w > 1024 || h > 1024 || len != (size_t)w * h) return tint_original(cover, len, picture, color, w, h, more);
+  for (size_t i = 0; w <= 96 && h <= 96 && i < sizeof BADGES / sizeof *BADGES; i++) {
+    if (BADGES[i].from != rgb) continue;
+    uint64_t to = BADGES[i].to;
+    color = (color & ~0xffffff00ull) | (to >> 16 & 0xff) << 8 | (to >> 8 & 0xff) << 16 | (to & 0xff) << 24;
+    // Discord keeps the coverage, so this draws on a copy.
+    uint8_t square[96 * 96] = {0};
+    uint32_t side = (uint32_t)(w * BADGE_FILL + .5f);
+    if (side > h) side = h;
+    for (uint32_t row = h - side; row < h; row++) memset(square + row * (size_t)w + (w - side), 255, side);
+    return tint_original(square, len, picture, color, w, h, more);
+  }
+  // The rings around someone who is talking.
+  uint8_t *ring = malloc(len);
+  void *image = tint_original(ring && square_ring(ring, cover, w, h) ? ring : cover, len, picture, color, w, h, more);
+  free(ring);
+  return image;
 }
 
 static void *find(const struct ins *sig, size_t count) {
@@ -139,25 +162,27 @@ static void *find(const struct ins *sig, size_t count) {
   return found;
 }
 
-static int32_t install(const struct api *api) {
 #define SAY(level, text) api->log(api->context, level, (const uint8_t *)text, strlen(text))
+static int32_t install(const struct api *api) {
   void *mask = find(MASK, sizeof MASK / sizeof *MASK);
-  void *shape = find(SHAPE, sizeof SHAPE / sizeof *SHAPE), *cover = find(COVER, sizeof COVER / sizeof *COVER);
+  void *tint = find(TINT, sizeof TINT / sizeof *TINT);
   if (mask && api->hook(api->context, mask, (void *)mask_square, (void **)&mask_original) == 0) SAY(2, "square icons and avatars: on");
   else SAY(1, "square icons and avatars: this Discord build isn't known, left as they are");
   void *blob = find(BLOB, sizeof BLOB / sizeof *BLOB);
   if (blob && api->hook(api->context, blob, (void *)blob_square, (void **)&blob_original) == 0) SAY(2, "square home button and folders: on");
   else SAY(1, "square home button and folders: this Discord build isn't known, left as they are");
-  if (shape && cover && api->hook(api->context, cover, (void *)cover_square, (void **)&cover_original) == 0 &&
-      api->hook(api->context, shape, (void *)shape_square, (void **)&shape_original) == 0) SAY(2, "square presence badges: on");
-  else SAY(1, "square presence badges: this Discord build isn't known, left as they are");
+  if (tint && api->hook(api->context, tint, (void *)tint_square, (void **)&tint_original) == 0) SAY(2, "square presence badges and speaking rings: on");
+  else SAY(1, "square presence badges and speaking rings: this Discord build isn't known, left as they are");
   return 0;
 }
 
 // Pictures are cut once and cached, so this runs before Discord draws any.
 static bool installed;
-#ifndef DEV
 __attribute__((visibility("default"))) int32_t sunbird_native_early(const struct api *api) { installed = true; return install(api); }
-#endif
-__attribute__((visibility("default"))) int32_t sunbird_native_init(const struct api *api) { return installed ? 0 : install(api); }
+// Right after it is allowed, Discord is already drawing: a hook could be reached
+// half made. Sunbird offers a restart then, and the early start does the work.
+__attribute__((visibility("default"))) int32_t sunbird_native_init(const struct api *api) {
+  if (!installed) SAY(2, "square icons start when Discord restarts");
+  return 0;
+}
 __attribute__((visibility("default"))) void sunbird_native_unload(void) { installed = false; }
