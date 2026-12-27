@@ -749,20 +749,24 @@
    the composer itself so it can grow with a draft; the frame is drawn round
    whatever size that is. */
 #chat-messages-section::before {
-  bottom: 29px;
+  bottom: 28.44px;
 }
 /* Discord sizes the list to fill its section, so only padding clips messages at
    the frame. The top leaves room for the label. */
 #chat-pane #chat-messages-section {
   padding-top: 8px;
-  padding-bottom: 31px;
+  padding-bottom: 30.44px;
 }
 #chat-pane #composer-area {
-  margin: 0 -8px -7px -8px;
+  margin: 0 -8.56px -7.56px -8.56px; /* 8px, and the border Discord's frame takes */
 }
+/* Only squared: the list for @, # and : hangs in these too, and needs its fill.
+   The input's own frame covers Discord's. */
 #composer-area > div,
 #composer-area > div > div,
-#composer-area > div > div > div,
+#composer-area > div > div > div {
+  border-radius: 0;
+}
 #composer-area #composer-backing {
   background: #00000000;
   border-width: 0;

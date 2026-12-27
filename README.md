@@ -46,8 +46,7 @@ Hooking the client is at your own risk: Discord's terms don't allow modified cli
 ## Known gaps
 
 - Images in messages keep their rounded corners.
-- Speaking rings were checked with a forced ring in the member list, not yet in a
-  live call.
+- Speaking rings were checked in a direct call, not yet in a server's voice list.
 
 ## Building
 
