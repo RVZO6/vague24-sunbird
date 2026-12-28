@@ -230,6 +230,7 @@
 #friends-header::after,
 #friends-tab-panel::after,
 #friends-active-now::after,
+#onboarding-page::after,
 #user-panels #account-row::after {
   position: absolute;
   top: -10px;
@@ -250,6 +251,7 @@
 #friends-header::after     { content: "friends"; }
 #friends-tab-panel::after  { content: "list"; }
 #friends-active-now::after { content: "activity"; }
+#onboarding-page::after    { content: "onboarding"; }
 #user-panels #account-row::after { content: "user"; }
 #rail-nav,
 #sidebar-nav,
@@ -367,6 +369,31 @@
 #app-body #pending-member-notice {
   margin: 10px 0 0 13px;
   background: #262a33;
+}
+
+/* ── Server onboarding ─────────────────────────────────────────────── */
+/* Laid out for Discord's narrower rail, so it covered this one's frame. Its
+   gradient can't be recoloured; the content's own fill hides it. */
+#onboarding-page {
+  position: absolute;
+  top: 12px;
+  left: 21px;
+  right: 12px;
+  bottom: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  background: var(--v24-bg);
+}
+#onboarding-page > div:nth-child(2),
+#onboarding-page > div:nth-child(2) > div {
+  border: 1.5dpx solid var(--v24-line);
+}
+#onboarding-page > div:nth-child(2) {
+  background: var(--v24-bg);
+}
+#onboarding-page div {
+  border-radius: 0;
 }
 
 /* ── Server rail ───────────────────────────────────────────────────── */
